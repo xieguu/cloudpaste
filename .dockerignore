@@ -1,0 +1,42 @@
+.git
+.gitignore
+.github
+
+# 本地构建产物 / 依赖缓存
+**/node_modules
+/dist
+/frontend/dist
+/backend/dist
+**/.vite
+**/.cache
+
+# 本地数据/运行目录
+sql_data
+data
+logs
+*.log
+
+# 本地工具与临时文件
+.codex
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+*.bak
+
+# 环境变量文件
+.env
+.env.*
+
+# Modified for CloudPaste Next
+**/.env
+**/.env.*
+**/.dev.vars*
+**/*.db*
+**/*.sqlite*
+**/*.pem
+**/*.key
+**/.wrangler
+backend/data
+docs
+github-tools

@@ -1,0 +1,11 @@
+CloudPaste
+Copyright 2023-present CloudPaste Contributors.
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+Original project: https://github.com/ling-drag0n/CloudPaste
+Source snapshot: https://github.com/xieguu/CloudPaste/commit/282ea1c7fbbcd4fab40527664bf7479fd5bb922d
+
+This independent distribution includes the CloudPaste Next modifications
+to the user interface, caching, database setup and authentication. This release
+also changes deployment, project layout, packaging and repository tooling.
+See CHANGELOG.md. Third-party components retain their original licenses.

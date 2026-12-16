@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.vue text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.py text eol=lf
+*.bat -text -eol whitespace=cr-at-eol
+*.png binary
+*.woff2 binary
+*.woff binary
+*.wasm binary
+*.gif binary
+*.ico binary

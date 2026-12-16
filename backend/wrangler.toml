@@ -1,0 +1,27 @@
+# Local build. The GitHub workflow sets unique names and a D1 ID at deployment.
+name = "cloudpaste-local"
+main = "unified-entry.js"
+compatibility_date = "2025-09-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+preview_urls = false
+
+[vars]
+ADMIN_TOKEN_EXPIRY_DAYS = "7"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cloudpaste-local-db"
+
+[[workflows]]
+binding = "JOB_WORKFLOW"
+name = "cloudpaste-local-jobs"
+class_name = "JobWorkflow"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[assets]
+directory = "../frontend/dist"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api", "/api/*", "/dav", "/dav/*"]

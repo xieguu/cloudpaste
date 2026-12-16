@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CloudPaste · 首次部署</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#192e45;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:740px;margin:32px auto;padding:0 20px 26px}header{display:flex;align-items:center;gap:10px;margin-bottom:22px}svg{width:38px;height:38px}strong{font-size:20px;letter-spacing:-.4px}header span{margin-left:auto;font-size:13px;color:#617486}article{background:white;border:1px solid #dde4eb;border-radius:18px;padding:0 28px;box-shadow:0 8px 26px #183a5b07}
+section{padding:22px 0}section+section{border-top:1px solid #e4eaee}h1,h2{display:flex;align-items:center;gap:12px;margin:0 0 10px;font-size:18px;font-weight:650}b{display:inline-grid;place-items:center;color:#116051;background:#e1f6ec;border-radius:50%;height:26px;width:26px;font:600 14px system-ui}p{margin:7px 0;color:#516276}code,input{font:14px/1.6 ui-monospace,Consolas,monospace}a{color:#09695a;text-decoration:underline;text-underline-offset:3px}a:not([href]){color:#536373;text-decoration:none}a:hover{color:#06483e}button,input{border:1px solid #ced9e1;border-radius:8px;background:white;color:#1b3349;padding:9px 12px}input{min-width:0;width:100%}button{cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap}button:hover{background:#edf8f5;border-color:#78b7ad}button.primary{background:#0b705f;color:white;border-color:#0b705f;padding:10px 16px}button.primary:hover{background:#055548}button:disabled{cursor:default;opacity:.6}button:focus-visible,a:focus-visible,input:focus{outline:3px solid #9bcebf;outline-offset:2px}.row{display:flex;gap:9px;align-items:center;margin:8px 0}.row input{background:#fafbfd}.hint{font-size:13px;color:#657586}label{display:block;margin-top:12px}#result{border-radius:10px;background:#f4f8f9;padding:3px 15px 6px;margin-top:12px}#msg{font-size:13px;color:#0b6757;min-height:21px;margin:3px 0 0}footer{font-size:13px;text-align:center;margin:16px auto;color:#637388}
+@media(max-width:580px){main{margin-top:14px;padding:0 10px}article{padding:0 16px}header{margin:5px 5px 14px}header span{font-size:12px}section{padding:17px 0}h1,h2{font-size:17px}code{overflow-wrap:anywhere}.row{gap:6px}button{padding:9px}#result{padding:1px 9px}}
+</style>
+<main>
+<header><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0b705f"/><path d="M14 29H12a6.5 6.5 0 0 1-1-13 9 9 0 0 1 17-1 7 7 0 0 1 0 14h-2M20 30V18m-5 5 5-5 5 5" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>CloudPaste</strong><span>首次部署 · Cloudflare</span></header>
+<article>
+<section><h1><b>1</b> 上传到新仓库</h1>
+<p><a href="https://github.com/new" target="_blank" rel="noopener">新建空仓库</a>，双击同目录的 <code>CloudPaste-Update.bat</code>，选择 1。上传后，仓库首页应能直接看到 frontend、backend 和 .github。</p>
+<label for="repo" class="hint">填写新仓库地址，下方链接会指向你的仓库</label>
+<div class="row"><input id="repo" autocomplete="off" spellcheck="false" placeholder="用户名/仓库名 或 GitHub 仓库地址"></div></section>
+<section><h2><b>2</b> 添加四项仓库密钥</h2>
+<p>在 <a id="settings" target="_blank" rel="noopener">Settings → Secrets and variables → Actions</a> 点 New repository secret，分别添加以下四项。</p>
+<p><code>CLOUDFLARE_ACCOUNT_ID</code>　<a href="https://dash.cloudflare.com/" target="_blank" rel="noopener">打开 Cloudflare</a>，按 Ctrl + K 搜索 Copy account ID。</p>
+<p><code>CLOUDFLARE_API_TOKEN</code>　<a href="https://dash.cloudflare.com/profile/api-tokens" target="_blank" rel="noopener">创建令牌</a>，选择 Edit Cloudflare Workers，限定目标账号并确认 D1 有编辑权限。</p>
+<p class="hint">以下两项在此浏览器内随机生成。请先保存到密码管理器，刷新或关闭页面后无法找回。更新网站时沿用原密钥。</p>
+<button id="make" class="primary" type="button">生成加密密钥和管理员密码</button>
+<div id="result" hidden>
+<label for="secret"><code>ENCRYPTION_SECRET</code>　<span class="hint">长期保留</span></label>
+<div class="row"><input id="secret" type="password" autocomplete="off" readonly><button data-id="secret">复制密钥</button></div>
+<label for="pass"><code>INITIAL_ADMIN_PASSWORD</code>　<span class="hint">首次登录</span></label>
+<div class="row"><input id="pass" type="password" autocomplete="off" readonly><button data-id="pass">复制密码</button></div>
+<div class="row"><button id="toggle" type="button">显示两项</button><span role="status" id="msg"></span></div></div>
+</section>
+<section><h2><b>3</b> 发布网站</h2>
+<p>确认 Cloudflare 已开通 workers.dev，打开 <a id="actions" target="_blank" rel="noopener">Actions → CloudPaste</a>，选默认分支，点击 Run workflow。完成后在 Summary 打开管理员登录链接。</p>
+<p class="hint">账号为 admin。登录后到「存储管理」添加存储，需要网盘目录时再到「挂载管理」设置路径。</p>
+</section>
+</article><footer>本页不发送或保存密钥。只在 GitHub 仓库设置中填写真实凭据。</footer>
+</main>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+get('repo').oninput = () => {
+  const repo = get('repo').value.trim().replace(/^https:\/\/github\.com\//i,'').replace(/\/$/,'').replace(/\.git$/i,'');
+  const valid = /^[a-zA-Z0-9-]+\/[a-zA-Z0-9_.-]+$/.test(repo) && !/\/\.{1,2}$/.test(repo);
+  for (const [id, path] of [['settings','/settings/secrets/actions'],['actions','/actions/workflows/cloudpaste.yml']]) {
+    if (valid) get(id).href = 'https://github.com/' + repo + path;
+    else get(id).removeAttribute('href');
+  }
+};
+const random = count => Array.from(crypto.getRandomValues(new Uint8Array(count)),v=>v.toString(16).padStart(2,'0')).join('');
+get('make').onclick=()=>{
+  get('secret').value=random(32);
+  get('pass').value=random(16);
+  get('make').hidden=true;
+  get('result').hidden=false;
+};
+get('toggle').onclick=()=>{
+  const type=get('secret').type==='password'?'text':'password';
+  get('secret').type=get('pass').type=type;
+  get('toggle').textContent=type==='text'?'隐藏两项':'显示两项';
+};
+for (const b of document.querySelectorAll('[data-id]')) b.onclick=async()=>{
+  const el=get(b.dataset.id);
+  try {
+    await navigator.clipboard.writeText(el.value);
+    get('msg').textContent=b.dataset.id==='secret'?'已复制加密密钥':'已复制管理员密码';
+  }catch{
+    if(el.type==='password')get('toggle').click();
+    el.focus();el.select();
+    get('msg').textContent='已选中，请按 Ctrl + C 复制';
+  }
+};
+</script>
+</html>

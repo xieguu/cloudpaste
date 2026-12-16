@@ -1,0 +1,3 @@
+# Set personal values for wrangler dev in .dev.vars. Never commit real values.
+ENCRYPTION_SECRET=
+INITIAL_ADMIN_PASSWORD=
